@@ -1,0 +1,423 @@
+<!DOCTYPE html><html><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"><meta http-equiv="x-dns-prefetch-control" content="off"><script src="https://puc.poecdn.net/authenticated_preview_page/standard.3ef2c256959faf5a756d.js"></script>
+    <meta charset="utf-8">
+    <title>Poe</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="https://puc.poecdn.net/authenticated_preview_page/disableWebRTC.9710cebe07429a9e8e06.js"></script><meta name="x-poe-allow-downloads" content="true"><meta name="x-poe-datastore-behavior" content="disabled"><script src="https://puc.poecdn.net/authenticated_preview_page/tw.50ec1b0612bf5b0c30a5.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/deps.faccd16000d314dc16d5.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/exports.b0f0f482cdeb5302b0b9.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/renderer.75c73ae6b4235f62945a.js"></script><script>Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _react = require('react'); var _react2 = _interopRequireDefault(_react);
+var _lucidereact = require('lucide-react');
+
+ function BonsPlansHebergement() {
+  const [plans, setPlans] = _react.useState.call(void 0, [
+    {
+      id: 1,
+      ville: 'Rennes',
+      region: 'Bretagne',
+      nomLogement: 'Hôtel de Nemours',
+      type: 'Hôtel',
+      tarif: 89,
+      note: 4,
+      auteur: 'Marie',
+      commentaire: 'Super bien placé en centre-ville, petit-déjeuner copieux. Parking payant à proximité.',
+      favori: true,
+    },
+    {
+      id: 2,
+      ville: 'Nantes',
+      region: 'Loire-Atlantique',
+      nomLogement: 'Appart cosy Graslin',
+      type: 'Airbnb',
+      tarif: 75,
+      note: 5,
+      auteur: 'Thomas',
+      commentaire: 'Hôte très accueillant, quartier calme et proche de la gare. Idéal pour une mission de plusieurs jours.',
+      favori: false,
+    },
+    {
+      id: 3,
+      ville: 'Caen',
+      region: 'Normandie',
+      nomLogement: 'Ibis Styles Centre Paul Doumer',
+      type: 'Hôtel',
+      tarif: 72,
+      note: 4,
+      auteur: 'Sophie',
+      commentaire: 'Bon rapport qualité/prix, chambres récentes. Restaurants sympas à côté.',
+      favori: false,
+    },
+  ]);
+
+  const [showForm, setShowForm] = _react.useState.call(void 0, false);
+  const [search, setSearch] = _react.useState.call(void 0, '');
+  const [filterRegion, setFilterRegion] = _react.useState.call(void 0, 'Toutes');
+  const [formData, setFormData] = _react.useState.call(void 0, {
+    ville: '',
+    region: 'Bretagne',
+    nomLogement: '',
+    type: 'Hôtel',
+    tarif: '',
+    note: 0,
+    auteur: '',
+    commentaire: '',
+  });
+
+  const regions = ['Bretagne', 'Loire-Atlantique', 'Normandie'];
+  const regionColors = {
+    'Bretagne': 'bg-blue-100 text-blue-800 border-blue-200',
+    'Loire-Atlantique': 'bg-amber-100 text-amber-800 border-amber-200',
+    'Normandie': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+  };
+
+  const filteredPlans = _react.useMemo.call(void 0, () => {
+    return plans.filter(p => {
+      const matchSearch = search === '' ||
+        p.ville.toLowerCase().includes(search.toLowerCase()) ||
+        p.nomLogement.toLowerCase().includes(search.toLowerCase()) ||
+        p.commentaire.toLowerCase().includes(search.toLowerCase());
+      const matchRegion = filterRegion === 'Toutes' || p.region === filterRegion;
+      return matchSearch && matchRegion;
+    });
+  }, [plans, search, filterRegion]);
+
+  const handleSubmit = () => {
+    if (!formData.ville || !formData.nomLogement || !formData.tarif || !formData.auteur) return;
+    const newPlan = {
+      id: Date.now(),
+      ...formData,
+      tarif: parseFloat(formData.tarif),
+      favori: false,
+    };
+    setPlans([newPlan, ...plans]);
+    setFormData({
+      ville: '',
+      region: 'Bretagne',
+      nomLogement: '',
+      type: 'Hôtel',
+      tarif: '',
+      note: 0,
+      auteur: '',
+      commentaire: '',
+    });
+    setShowForm(false);
+  };
+
+  const toggleFavori = (id) => {
+    setPlans(plans.map(p => p.id === id ? { ...p, favori: !p.favori } : p));
+  };
+
+  const deletePlan = (id) => {
+    setPlans(plans.filter(p => p.id !== id));
+  };
+
+  const stats = {
+    total: plans.length,
+    tarifMoyen: plans.length ? Math.round(plans.reduce((s, p) => s + p.tarif, 0) / plans.length) : 0,
+    villes: new Set(plans.map(p => p.ville)).size,
+  };
+
+  return (
+    _react2.default.createElement('div', { className: "min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 p-4 md:p-8"     ,}
+      , _react2.default.createElement('div', { className: "max-w-6xl mx-auto" ,}
+        /* Header */
+        , _react2.default.createElement('div', { className: "mb-8",}
+          , _react2.default.createElement('div', { className: "flex items-center gap-3 mb-2"   ,}
+            , _react2.default.createElement('div', { className: "bg-gradient-to-br from-blue-600 to-indigo-600 p-3 rounded-xl shadow-lg"     ,}
+              , _react2.default.createElement(_lucidereact.MapPin, { className: "text-white", size: 28,} )
+            )
+            , _react2.default.createElement('div', null
+              , _react2.default.createElement('h1', { className: "text-3xl md:text-4xl font-bold text-slate-800"   ,}, "Nos Bons Plans"  )
+              , _react2.default.createElement('p', { className: "text-slate-500 text-sm md:text-base"  ,}, "Hébergements pour nos déplacements pro 🚗"     )
+            )
+          )
+        )
+
+        /* Stats */
+        , _react2.default.createElement('div', { className: "grid grid-cols-3 gap-3 md:gap-4 mb-6"    ,}
+          , _react2.default.createElement('div', { className: "bg-white rounded-xl p-4 shadow-sm border border-slate-100"     ,}
+            , _react2.default.createElement('div', { className: "flex items-center gap-2 text-slate-500 text-xs md:text-sm mb-1"      ,}
+              , _react2.default.createElement(_lucidereact.Hotel, { size: 16,} )
+              , _react2.default.createElement('span', null, "Logements")
+            )
+            , _react2.default.createElement('div', { className: "text-2xl md:text-3xl font-bold text-slate-800"   ,}, stats.total)
+          )
+          , _react2.default.createElement('div', { className: "bg-white rounded-xl p-4 shadow-sm border border-slate-100"     ,}
+            , _react2.default.createElement('div', { className: "flex items-center gap-2 text-slate-500 text-xs md:text-sm mb-1"      ,}
+              , _react2.default.createElement(_lucidereact.Euro, { size: 16,} )
+              , _react2.default.createElement('span', null, "Tarif moyen" )
+            )
+            , _react2.default.createElement('div', { className: "text-2xl md:text-3xl font-bold text-slate-800"   ,}, stats.tarifMoyen, "€")
+          )
+          , _react2.default.createElement('div', { className: "bg-white rounded-xl p-4 shadow-sm border border-slate-100"     ,}
+            , _react2.default.createElement('div', { className: "flex items-center gap-2 text-slate-500 text-xs md:text-sm mb-1"      ,}
+              , _react2.default.createElement(_lucidereact.MapPin, { size: 16,} )
+              , _react2.default.createElement('span', null, "Villes")
+            )
+            , _react2.default.createElement('div', { className: "text-2xl md:text-3xl font-bold text-slate-800"   ,}, stats.villes)
+          )
+        )
+
+        /* Search & filter bar */
+        , _react2.default.createElement('div', { className: "bg-white rounded-xl p-4 shadow-sm border border-slate-100 mb-6"      ,}
+          , _react2.default.createElement('div', { className: "flex flex-col md:flex-row gap-3"   ,}
+            , _react2.default.createElement('div', { className: "relative flex-1" ,}
+              , _react2.default.createElement(_lucidereact.Search, { className: "absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"    , size: 18,} )
+              , _react2.default.createElement('input', {
+                type: "text",
+                placeholder: "Rechercher une ville, un hôtel..."    ,
+                value: search,
+                onChange: (e) => setSearch(e.target.value),
+                className: "w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"          ,}
+              )
+            )
+            , _react2.default.createElement('div', { className: "flex gap-2 overflow-x-auto"  ,}
+              , _react2.default.createElement('button', {
+                onClick: () => setFilterRegion('Toutes'),
+                className: `px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition ${
+                  filterRegion === 'Toutes' ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`,}
+, "Toutes"
+
+              )
+              , regions.map(r => (
+                _react2.default.createElement('button', {
+                  key: r,
+                  onClick: () => setFilterRegion(r),
+                  className: `px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition ${
+                    filterRegion === r ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`,}
+
+                  , r
+                )
+              ))
+            )
+            , _react2.default.createElement('button', {
+              onClick: () => setShowForm(true),
+              className: "flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-5 py-2.5 rounded-lg font-medium shadow-sm transition"               ,}
+
+              , _react2.default.createElement(_lucidereact.Plus, { size: 18,} ), "Ajouter"
+
+            )
+          )
+        )
+
+        /* Cards grid */
+        , filteredPlans.length === 0 ? (
+          _react2.default.createElement('div', { className: "bg-white rounded-xl p-12 text-center shadow-sm border border-slate-100"      ,}
+            , _react2.default.createElement(_lucidereact.Hotel, { className: "mx-auto text-slate-300 mb-3"  , size: 48,} )
+            , _react2.default.createElement('p', { className: "text-slate-500",}, "Aucun bon plan ne correspond à votre recherche"       )
+          )
+        ) : (
+          _react2.default.createElement('div', { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"    ,}
+            , filteredPlans.map(plan => (
+              _react2.default.createElement('div', { key: plan.id, className: "bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition"       ,}
+                , _react2.default.createElement('div', { className: "p-5",}
+                  , _react2.default.createElement('div', { className: "flex items-start justify-between mb-3"   ,}
+                    , _react2.default.createElement('div', { className: "flex-1",}
+                      , _react2.default.createElement('div', { className: "flex items-center gap-2 mb-1"   ,}
+                        , plan.type === 'Hôtel' ? (
+                          _react2.default.createElement(_lucidereact.Building2, { size: 16, className: "text-slate-400",} )
+                        ) : (
+                          _react2.default.createElement(_lucidereact.Home, { size: 16, className: "text-slate-400",} )
+                        )
+                        , _react2.default.createElement('span', { className: "text-xs font-medium text-slate-500"  ,}, plan.type)
+                      )
+                      , _react2.default.createElement('h3', { className: "font-bold text-slate-800 text-lg leading-tight"   ,}, plan.nomLogement)
+                      , _react2.default.createElement('div', { className: "flex items-center gap-1 text-slate-500 text-sm mt-1"     ,}
+                        , _react2.default.createElement(_lucidereact.MapPin, { size: 14,} )
+                        , _react2.default.createElement('span', null, plan.ville)
+                      )
+                    )
+                    , _react2.default.createElement('button', {
+                      onClick: () => toggleFavori(plan.id),
+                      className: `p-2 rounded-lg transition ${plan.favori ? 'text-red-500 bg-red-50' : 'text-slate-300 hover:text-red-500 hover:bg-red-50'}`,}
+
+                      , _react2.default.createElement(_lucidereact.Heart, { size: 18, fill: plan.favori ? 'currentColor' : 'none',} )
+                    )
+                  )
+
+                  , _react2.default.createElement('div', { className: "flex items-center gap-2 mb-3"   ,}
+                    , _react2.default.createElement('span', { className: `text-xs px-2 py-1 rounded-md border font-medium ${regionColors[plan.region]}`,}
+                      , plan.region
+                    )
+                    , _react2.default.createElement('div', { className: "flex items-center gap-0.5"  ,}
+                      , [1,2,3,4,5].map(i => (
+                        _react2.default.createElement(_lucidereact.Star, {
+                          key: i,
+                          size: 14,
+                          className: i <= plan.note ? 'text-amber-400 fill-amber-400' : 'text-slate-200 fill-slate-200',}
+                        )
+                      ))
+                    )
+                  )
+
+                  , _react2.default.createElement('div', { className: "flex items-baseline gap-1 mb-3"   ,}
+                    , _react2.default.createElement('span', { className: "text-2xl font-bold text-slate-800"  ,}, plan.tarif, "€")
+                    , _react2.default.createElement('span', { className: "text-sm text-slate-500" ,}, "/ nuit" )
+                  )
+
+                  , plan.commentaire && (
+                    _react2.default.createElement('div', { className: "bg-slate-50 rounded-lg p-3 mb-3"   ,}
+                      , _react2.default.createElement('div', { className: "flex items-start gap-2"  ,}
+                        , _react2.default.createElement(_lucidereact.MessageSquare, { size: 14, className: "text-slate-400 mt-0.5 flex-shrink-0"  ,} )
+                        , _react2.default.createElement('p', { className: "text-sm text-slate-600 leading-relaxed"  ,}, plan.commentaire)
+                      )
+                    )
+                  )
+
+                  , _react2.default.createElement('div', { className: "flex items-center justify-between pt-3 border-t border-slate-100"     ,}
+                    , _react2.default.createElement('div', { className: "flex items-center gap-2 text-sm text-slate-500"    ,}
+                      , _react2.default.createElement('div', { className: "w-7 h-7 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white text-xs font-bold"           ,}
+                        , plan.auteur.charAt(0).toUpperCase()
+                      )
+                      , _react2.default.createElement('span', null, "Partagé par "  , _react2.default.createElement('strong', { className: "text-slate-700",}, plan.auteur))
+                    )
+                    , _react2.default.createElement('button', {
+                      onClick: () => deletePlan(plan.id),
+                      className: "text-slate-300 hover:text-red-500 transition p-1"   ,}
+
+                      , _react2.default.createElement(_lucidereact.Trash2, { size: 16,} )
+                    )
+                  )
+                )
+              )
+            ))
+          )
+        )
+
+        /* Modal Form */
+        , showForm && (
+          _react2.default.createElement('div', { className: "fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"       ,}
+            , _react2.default.createElement('div', { className: "bg-white rounded-2xl max-w-lg w-full max-h-screen overflow-y-auto"     ,}
+              , _react2.default.createElement('div', { className: "sticky top-0 bg-white border-b border-slate-100 p-5 flex items-center justify-between rounded-t-2xl"         ,}
+                , _react2.default.createElement('h2', { className: "text-xl font-bold text-slate-800"  ,}, "Nouveau bon plan"  )
+                , _react2.default.createElement('button', { onClick: () => setShowForm(false), className: "text-slate-400 hover:text-slate-600" ,}
+                  , _react2.default.createElement(_lucidereact.X, { size: 22,} )
+                )
+              )
+
+              , _react2.default.createElement('div', { className: "p-5 space-y-4" ,}
+                , _react2.default.createElement('div', null
+                  , _react2.default.createElement('label', { className: "block text-sm font-medium text-slate-700 mb-1.5"    ,}, "Votre prénom *"  )
+                  , _react2.default.createElement('input', {
+                    type: "text",
+                    value: formData.auteur,
+                    onChange: (e) => setFormData({...formData, auteur: e.target.value}),
+                    placeholder: "Ex : Camille"  ,
+                    className: "w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"        ,}
+                  )
+                )
+
+                , _react2.default.createElement('div', { className: "grid grid-cols-2 gap-3"  ,}
+                  , _react2.default.createElement('div', null
+                    , _react2.default.createElement('label', { className: "block text-sm font-medium text-slate-700 mb-1.5"    ,}, "Ville *" )
+                    , _react2.default.createElement('input', {
+                      type: "text",
+                      value: formData.ville,
+                      onChange: (e) => setFormData({...formData, ville: e.target.value}),
+                      placeholder: "Ex : Vannes"  ,
+                      className: "w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"        ,}
+                    )
+                  )
+                  , _react2.default.createElement('div', null
+                    , _react2.default.createElement('label', { className: "block text-sm font-medium text-slate-700 mb-1.5"    ,}, "Région")
+                    , _react2.default.createElement('select', {
+                      value: formData.region,
+                      onChange: (e) => setFormData({...formData, region: e.target.value}),
+                      className: "w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"         ,}
+
+                      , regions.map(r => _react2.default.createElement('option', { key: r, value: r,}, r))
+                    )
+                  )
+                )
+
+                , _react2.default.createElement('div', null
+                  , _react2.default.createElement('label', { className: "block text-sm font-medium text-slate-700 mb-1.5"    ,}, "Nom du logement *"   )
+                  , _react2.default.createElement('input', {
+                    type: "text",
+                    value: formData.nomLogement,
+                    onChange: (e) => setFormData({...formData, nomLogement: e.target.value}),
+                    placeholder: "Ex : Hôtel Kyriad"   ,
+                    className: "w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"        ,}
+                  )
+                )
+
+                , _react2.default.createElement('div', { className: "grid grid-cols-2 gap-3"  ,}
+                  , _react2.default.createElement('div', null
+                    , _react2.default.createElement('label', { className: "block text-sm font-medium text-slate-700 mb-1.5"    ,}, "Type")
+                    , _react2.default.createElement('select', {
+                      value: formData.type,
+                      onChange: (e) => setFormData({...formData, type: e.target.value}),
+                      className: "w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"         ,}
+
+                      , _react2.default.createElement('option', { value: "Hôtel",}, "Hôtel")
+                      , _react2.default.createElement('option', { value: "Airbnb",}, "Airbnb")
+                      , _react2.default.createElement('option', { value: "Gîte",}, "Gîte")
+                      , _react2.default.createElement('option', { value: "Chambre d'hôtes" ,}, "Chambre d'hôtes" )
+                    )
+                  )
+                  , _react2.default.createElement('div', null
+                    , _react2.default.createElement('label', { className: "block text-sm font-medium text-slate-700 mb-1.5"    ,}, "Tarif / nuit (€) *"    )
+                    , _react2.default.createElement('input', {
+                      type: "number",
+                      value: formData.tarif,
+                      onChange: (e) => setFormData({...formData, tarif: e.target.value}),
+                      placeholder: "Ex : 85"  ,
+                      className: "w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"        ,}
+                    )
+                  )
+                )
+
+                , _react2.default.createElement('div', null
+                  , _react2.default.createElement('label', { className: "block text-sm font-medium text-slate-700 mb-1.5"    ,}, "Note")
+                  , _react2.default.createElement('div', { className: "flex gap-1" ,}
+                    , [1,2,3,4,5].map(i => (
+                      _react2.default.createElement('button', {
+                        key: i,
+                        onClick: () => setFormData({...formData, note: i}),
+                        className: "p-1 transition hover:scale-110"  ,}
+
+                        , _react2.default.createElement(_lucidereact.Star, {
+                          size: 28,
+                          className: i <= formData.note ? 'text-amber-400 fill-amber-400' : 'text-slate-200 fill-slate-200',}
+                        )
+                      )
+                    ))
+                  )
+                )
+
+                , _react2.default.createElement('div', null
+                  , _react2.default.createElement('label', { className: "block text-sm font-medium text-slate-700 mb-1.5"    ,}, "Commentaire")
+                  , _react2.default.createElement('textarea', {
+                    value: formData.commentaire,
+                    onChange: (e) => setFormData({...formData, commentaire: e.target.value}),
+                    placeholder: "Votre avis, conseils pratiques, accessibilité, parking..."     ,
+                    rows: 4,
+                    className: "w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"         ,}
+                  )
+                )
+
+                , _react2.default.createElement('div', { className: "flex gap-3 pt-2"  ,}
+                  , _react2.default.createElement('button', {
+                    onClick: () => setShowForm(false),
+                    className: "flex-1 px-4 py-2.5 border border-slate-200 rounded-lg font-medium text-slate-700 hover:bg-slate-50 transition"         ,}
+, "Annuler"
+
+                  )
+                  , _react2.default.createElement('button', {
+                    onClick: handleSubmit,
+                    className: "flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-4 py-2.5 rounded-lg font-medium shadow-sm transition"            ,}
+, "Partager"
+
+                  )
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+  );
+} exports.default = BonsPlansHebergement;
+</script></head>
+  <body>
+  
+
+<div id="preview-app"></div></body></html>
